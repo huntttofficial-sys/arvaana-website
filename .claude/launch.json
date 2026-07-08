@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "arvaana-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "/Users/k.shivaramakrishna/Desktop/Arvaana Ventures website/arvaana-website",
+      "port": 3000
+    }
+  ]
+}

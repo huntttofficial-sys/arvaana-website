@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand core — from the FitBasics Retail Brand Playbook */
+  --color-forest: #16392a;
+  --color-deep: #0e241a;
+  --color-bone: #efebdf;
+  --color-sage: #8fa88c;
+
+  /* Site neutrals */
+  --color-cream: #f7f4ee;
+  --color-ivory: #fbfaf6;
+  --color-ink: #1c1c1a;
+  --color-stone: #6f6d66;
+  --color-line: #e2ddd0;
+
+  /* SKU colour worlds */
+  --color-olive: #4c5a23;
+  --color-warm-yellow: #d8a12c;
+  --color-golden-wheat: #b8822a;
+  --color-burgundy: #6b2230;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Clip (not hide) horizontal bleed from slide-in reveals so transforms can
+   never create a horizontal scrollbar or sideways swipe; unlike overflow-x:
+   hidden, clip does not create a scroll container, so position: sticky and
+   Lenis keep working. Applied to both roots so viewport panning is blocked. */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-forest);
+  color: var(--color-bone);
+}
+
+/* Display serif rendering — Cormorant needs tighter tracking at scale */
+.font-serif {
+  letter-spacing: -0.01em;
+}
+
+/* Editorial link — animated underline sweep */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+a:hover > .link-underline::after,
+.group:hover .link-underline::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Visible focus for keyboard users — matches the brand palette */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+/* Skip-to-content link: visually hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--color-forest);
+  color: var(--color-bone);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Persistent underline for the current nav item */
+.link-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Mobile menu entrance */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-in {
+  animation: menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-menu-in {
+    animation: none;
+  }
+  .link-underline::after {
+    transition: none;
+  }
 }
